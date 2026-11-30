@@ -11,7 +11,7 @@ torch==2.3.0
 torchvision==0.18.0
 requests==2.33.0
 pynrrd==1.1.1
-pydicom==3.0.1
+pydicom==3.0.2
 SimpleITK==2.5.2
 mitk-python==2026.6
 -e git+https://github.com/MIC-DKFZ/BodyPartRegression.git@7f66baab5aa53c07eb08d89b4b891293fcc04641#egg=bpreg
