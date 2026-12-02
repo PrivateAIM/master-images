@@ -5,7 +5,6 @@
  * view the LICENSE file that was distributed with this source code.
  */
 
-import { waitForModemStream } from 'docken';
 import type { ModemStreamWaitOptions, ScanResultItem } from 'docken';
 import path from 'node:path';
 import tar from 'tar-fs';
@@ -25,7 +24,8 @@ export async function buildImage(context: {
 
     const pack = tar.pack(imageFilePath);
 
-    const docker = useDockerClient();
+    const { waitForModemStream } = await import('docken');
+    const docker = await useDockerClient();
     const stream = await docker.buildImage(pack, {
         t: imageURL,
     });

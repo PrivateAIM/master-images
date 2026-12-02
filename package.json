@@ -14,6 +14,7 @@
         "build:types": "tsc --emitDeclarationOnly -p tsconfig.json",
         "build:js": "rollup -c",
         "build": "rimraf dist && rimraf bin && npm run build:types && npm run build:js",
+        "test": "node --test test/*.test.cjs",
         "cli": "node dist/cli.js",
         "cli-dev": "ts-node src/cli.ts",
         "lint": "eslint --ext .ts,.vue,.js ./src/",
@@ -39,6 +40,9 @@
     },
     "bin": "dist/cli.js",
     "license": "Apache-2.0",
+    "engines": {
+        "node": ">=24.0.0"
+    },
     "dependencies": {
         "@routup/body": "^2.4.3",
         "cac": "^6.7.14",

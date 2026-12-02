@@ -7,7 +7,6 @@
 
 import type { CAC } from 'cac';
 import { consola } from 'consola';
-import { scanDirectory } from 'docken';
 import { createConfig } from '../config';
 import { SCAN_IMAGE_PATH } from '../constants';
 import { pushImage, pushImages } from '../core';
@@ -35,6 +34,7 @@ export function registerCLIPushCommand(cli: CAC) {
                 process.exit(1);
             }
 
+            const { scanDirectory } = await import('docken');
             const scanResult = await scanDirectory(SCAN_IMAGE_PATH);
             if (image) {
                 const index = scanResult.images.findIndex(
