@@ -142,10 +142,10 @@ index e4e35c7..b9251cb 100644
 +        return np.array(anomaly_scores), anomaly_scores, anomaly_scores  # redundant returns for consistency
  
 diff --git a/src/patchcore3d/patchcore3d.py b/src/patchcore3d/patchcore3d.py
-index df4fc57..f7d19a4 100644
+index df4fc57..6c95d68 100644
 --- a/src/patchcore3d/patchcore3d.py
 +++ b/src/patchcore3d/patchcore3d.py
-@@ -15,6 +15,7 @@ from dpipe.im.box import mask2bounding_box
+@@ -15,6 +15,6 @@ from dpipe.im.box import mask2bounding_box
  
 -import patchcore3d
 -import patchcore3d.backbones
@@ -155,9 +155,8 @@ index df4fc57..f7d19a4 100644
 +import PatchCore3D.src.patchcore3d.backbones
 +import PatchCore3D.src.patchcore3d.common
 +import PatchCore3D.src.patchcore3d.sampler
-+from analysis import ImageDataHandler
  
-@@ -23,6 +24,6 @@ LOGGER = logging.getLogger(__name__)
+@@ -23,7 +23,8 @@ LOGGER = logging.getLogger(__name__)
  
 -class PatchCore3D(torch.nn.Module):
 +class PatchCore3Dc(torch.nn.Module):
@@ -166,6 +165,8 @@ index df4fc57..f7d19a4 100644
 -        super(PatchCore3D, self).__init__()
 +        super(PatchCore3Dc, self).__init__()
          self.device = device
++        self.load_image = None  # set by the caller: function from a dataset item to an image tensor, or None to skip the item
+ 
 @@ -41,4 +42,4 @@ class PatchCore3D(torch.nn.Module):
          anomaly_score_num_nn=1,
 -        featuresampler=patchcore3d.sampler.IdentitySampler(),
@@ -219,7 +220,7 @@ index df4fc57..f7d19a4 100644
 @@ -100,3 +98,5 @@ class PatchCore3D(torch.nn.Module):
                  if isinstance(image, dict):
 -                    image = image["image"]
-+                    image = ImageDataHandler.load_image_from_item(image, to_tensor=True)  # .numpy()
++                    image = self.load_image(image)
 +                    if image is None:
 +                        continue
                  with torch.no_grad():
@@ -237,7 +238,7 @@ index df4fc57..f7d19a4 100644
 -                    features.append(_image_to_features(image))
 -                    if (idx + 1) % 50 == 0 or (idx + 1) == len(data_iterator):
 +                        uids.append(image["file_name"])
-+                        image = ImageDataHandler.load_image_from_item(image, to_tensor=True)  # .numpy()
++                        image = self.load_image(image)
 +                        if image is not None and min(image.squeeze().shape) <= 12:
 +                            image = None
 +                    if image is not None:
@@ -357,7 +358,7 @@ index df4fc57..f7d19a4 100644
 @@ -290,3 +289,5 @@ class PatchCore3D(torch.nn.Module):
                  else:
 -                    image = image["image"]
-+                    image = ImageDataHandler.load_image_from_item(image, to_tensor=True)  # .numpy()
++                    image = self.load_image(image)
 +                    if image is None:
 +                        continue
                      image_features = None
@@ -463,7 +464,7 @@ index df4fc57..f7d19a4 100644
 +
 +            try:
 +
-+                image = ImageDataHandler.load_image_from_item(item, to_tensor=True)  # .numpy()
++                image = self.load_image(item)
 +                if image is None:
 +                    continue
 +                image_features = None
@@ -532,7 +533,7 @@ index df4fc57..f7d19a4 100644
 @@ -403,6 +431,8 @@ class PatchCore3D(torch.nn.Module):
                  if isinstance(image, dict):
 -                    image = image["image"]
-+                    image = ImageDataHandler.load_image_from_item(image, to_tensor=True)  # .numpy()
++                    image = self.load_image(image)
 +                    if image is None:
 +                        continue
                  features.append(_image_to_features(image))
