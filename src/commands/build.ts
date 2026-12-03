@@ -8,7 +8,6 @@
 import type { CAC } from 'cac';
 import { consola } from 'consola';
 import type { ModemStreamWaitOptions } from 'docken';
-import { scanDirectory } from 'docken';
 import { createConfig } from '../config';
 import { SCAN_IMAGE_PATH } from '../constants';
 import { buildImage, buildImages } from '../core';
@@ -50,6 +49,7 @@ export function registerCLIBuildCommand(cli: CAC) {
                 },
             };
 
+            const { scanDirectory } = await import('docken');
             const scanResult = await scanDirectory(SCAN_IMAGE_PATH);
             if (image) {
                 const index = scanResult.images.findIndex(
