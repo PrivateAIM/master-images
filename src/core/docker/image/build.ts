@@ -8,6 +8,7 @@
 import { waitForModemStream } from 'docken';
 import type { ModemStreamWaitOptions, ScanResultItem } from 'docken';
 import path from 'node:path';
+import { Readable } from 'node:stream';
 import tar from 'tar-fs';
 import type { Config } from '../../../config';
 import { SCAN_IMAGE_PATH } from '../../../constants';
@@ -26,7 +27,7 @@ export async function buildImage(context: {
     const pack = tar.pack(imageFilePath);
 
     const docker = useDockerClient();
-    const stream = await docker.buildImage(pack, {
+    const stream = await docker.buildImage(Readable.from(pack), {
         t: imageURL,
     });
 
@@ -38,15 +39,11 @@ export async function buildImages(context: {
     config: Config,
     options?: ModemStreamWaitOptions
 }) {
-    const promises: Promise<any>[] = [];
-
-    for (let i = 0; i < context.images.length; i++) {
-        promises.push(buildImage({
-            config: context.config,
-            image: context.images[i],
-            options: context.options,
-        }));
-    }
+    const promises = context.images.map((image) => buildImage({
+        config: context.config,
+        image,
+        options: context.options,
+    }));
 
     await Promise.all(promises);
 }
