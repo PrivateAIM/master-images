@@ -1,6 +1,6 @@
 {
     "name": "master-images",
-    "version": "3.7.0",
+    "version": "3.8.0",
     "description": "Build, tag, list & push docker images and push to docker registry.",
     "files": [
         "dist",
@@ -57,7 +57,7 @@
         "zod": "^4.3.6"
     },
     "overrides": {
-        "flatted": "3.4.2"
+        "flatted": "3.4.4"
     },
     "devDependencies": {
         "@rollup/plugin-node-resolve": "^16.0.3",
