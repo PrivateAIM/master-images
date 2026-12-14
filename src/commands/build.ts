@@ -52,17 +52,17 @@ export function registerCLIBuildCommand(cli: CAC) {
 
             const scanResult = await scanDirectory(SCAN_IMAGE_PATH);
             if (image) {
-                const index = scanResult.images.findIndex(
+                const scannedImage = scanResult.images.find(
                     (el) => el.virtualPath === image,
                 );
-                if (index === -1) {
+                if (!scannedImage) {
                     consola.warn(`Image ${image} could not be found.`);
                     process.exit(1);
                 }
 
                 await buildImage({
                     config,
-                    image: scanResult.images[index],
+                    image: scannedImage,
                     options: buildOptions,
                 });
                 return;
