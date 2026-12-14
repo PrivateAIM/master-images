@@ -1,24 +1,18 @@
 # Python OOD Image
 
-Prebuilt Python 3 image for `OOD`.
+Prebuilt Python 3 image for `OOD`. PyTorch is installed as the CPU-only build.
 
 # Out-of-Distribution (OOD) Anomaly Detection
 
 This project uses **[PatchCore3D](https://github.com/DFrolova/PatchCore3D)** for anomaly detection tasks in 3D medical imaging.  
-It leverages a pre-trained model provided by **[yAwareContrastiveLearning](https://github.com/Duplums/yAwareContrastiveLearning)**.
+It uses the pre-trained **[SPECTRE](https://github.com/cclaess/SPECTRE)** model.
 
 ## Pre-trained Model
 
-The pre-trained model used in this project is obtained from the yAwareContrastiveLearning repository:
-
-- [Download link](https://drive.google.com/uc?id=1BmDC4USdZmX0ZSi-jQyUVmKHaDFIJFo2)
-
-### License for Pre-trained Model
-
-The pre-trained model is distributed under the **CeCILL-B License**.  
-For full license details, please refer to: [CeCILL-B V1](http://www.cecill.info/licences/Licence_CeCILL-B_V1-en.html)
-
-You are allowed to use, modify, and redistribute the model under the conditions described in the license. Please ensure that any usage complies with the CeCILL-B terms.
+**SPECTRE** ViT-Large backbone, CT foundation model
+([Hugging Face](https://huggingface.co/cclaess/SPECTRE), file `spectre_backbone_vit_large_patch16_128.pt`).
+Code under the MIT License, weights under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+(non-commercial use only).
 
 ## Code Licenses
 
@@ -58,13 +52,14 @@ Please ensure that any use of this project complies with the terms of the above 
 ## Acknowledgements
 
 - PatchCore3D authors: [DFrolova](https://github.com/DFrolova/PatchCore3D)  
-- yAwareContrastiveLearning authors: [Duplums](https://github.com/Duplums/yAwareContrastiveLearning)  
 - PatchCore Inspection authors: [Amazon Science](https://github.com/amazon-science/patchcore-inspection)
 
 ## Citing
 
-This project builds upon **PatchCore3D**. If you use ideas, code, or models from this project in your work, please cite the original PatchCore3D paper:
+This project builds upon **PatchCore3D** and **SPECTRE**. If you use ideas, code, or models from this project in your work, please cite both papers:
 
 ```
 Frolova, D., Katrutsa, A., & Oseledets, I. (2023). *Feature-Based Pipeline for Improving Unsupervised Anomaly Segmentation on Medical Images*. In **International Workshop on Uncertainty for Safe Utilization of Machine Learning in Medical Imaging** (pp. 115–125). Springer.
+
+Claessens, C., Viviers, C., D'Amicantonio, G., Bondarev, E., & van der Sommen, F. (2025). *Scaling Self-Supervised and Cross-Modal Pretraining for Volumetric CT Transformers*. arXiv:2511.17209.
 ```
