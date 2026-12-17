@@ -4,7 +4,7 @@ Prebuilt Python 3 image for `nnU-Net-Liver`. PyTorch is installed with CUDA 11.8
 provides one.
 
 The FLAME analysis for this image segments the liver and liver tumours in the CT images of each data node and returns the liver and tumour volumes and the number of tumour lesions per case.
-Its code is in [MIC-DKFZ/privateaim-analyses](https://github.com/MIC-DKFZ/privateaim-analyses/tree/main/nnunet-liver), folder `nnunet-liver/`.
+Its code is in [PrivateAIM/imaging-analyses](https://github.com/PrivateAIM/imaging-analyses/tree/main/nnunet-liver), folder `nnunet-liver/`.
 
 # nnU-Net Liver Segmentation
 

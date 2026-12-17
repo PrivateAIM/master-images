@@ -3,7 +3,7 @@
 Prebuilt Python 3 image for `OOD`. PyTorch is installed as the CPU-only build.
 
 The FLAME analysis for this image ranks the 3D images of each data node by how unusual they are and returns a short list of candidates for a visual review.
-Its code is in [MIC-DKFZ/privateaim-analyses](https://github.com/MIC-DKFZ/privateaim-analyses/tree/main/ood), folder `ood/`.
+Its code is in [PrivateAIM/imaging-analyses](https://github.com/PrivateAIM/imaging-analyses/tree/main/ood), folder `ood/`.
 
 # Out-of-Distribution (OOD) Anomaly Detection
 
