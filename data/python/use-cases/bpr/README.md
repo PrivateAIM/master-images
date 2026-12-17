@@ -2,6 +2,9 @@
 
 Prebuilt Python 3 image for `BPR`. PyTorch is installed as the CPU-only build.
 
+The FLAME analysis for this image predicts a score per slice for each CT volume of a data node and derives the examined body part.
+Its code is in [PrivateAIM/imaging-analyses](https://github.com/PrivateAIM/imaging-analyses/tree/main/bpr), folder `bpr/`.
+
 # Body Part Regression (BPR)
 
 ## License and Copyright
