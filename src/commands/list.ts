@@ -7,13 +7,13 @@
 
 import type { CAC } from 'cac';
 import { consola } from 'consola';
-import { scanDirectory } from 'docken';
 import { SCAN_IMAGE_PATH } from '../constants';
 
 export function registerCLIListCommand(cli: CAC) {
     cli
         .command('list', 'List all images')
         .action(async () => {
+            const { scanDirectory } = await import('docken');
             const scanResult = await scanDirectory(SCAN_IMAGE_PATH);
             scanResult.images.map((image) => consola.info(image.virtualPath));
         });
