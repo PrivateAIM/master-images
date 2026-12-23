@@ -12,6 +12,8 @@ This repository contains all docker/master images, with which an analysis algori
 - [Contributing](#contributing)
 
 ## Usage
+Requires Node.js 24 or newer. The exported `useDockerClient()` helper is now asynchronous; await it before using the client.
+
 Master images can be added by defining them in the `data` directory.
 How this works can be looked up in detail [here](#folder-structure).
 

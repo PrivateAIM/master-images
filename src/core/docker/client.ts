@@ -6,10 +6,11 @@
  */
 
 import type { Client } from 'docken';
-import { createClient } from 'docken';
 
 let instance : Client | undefined;
-export function useDockerClient() : Client {
+export async function useDockerClient() : Promise<Client> {
+    const { createClient } = await import('docken');
+
     if (typeof instance !== 'undefined') {
         return instance;
     }

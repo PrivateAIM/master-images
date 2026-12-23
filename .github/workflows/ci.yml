@@ -13,7 +13,7 @@ permissions:
     pull-requests: write
 
 env:
-    PRIMARY_NODE_VERSION: 22
+    PRIMARY_NODE_VERSION: 24
 
 jobs:
     install:
@@ -55,6 +55,9 @@ jobs:
 
             -   name: Build
                 uses: ./.github/actions/build
+
+            -   name: Test module loading
+                run: npm test
 
             -   name: Build an image
                 run: npm run cli -- build python/base

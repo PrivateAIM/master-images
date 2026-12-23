@@ -6,7 +6,6 @@
  */
 
 import type { ModemStreamWaitOptions, ScanResultItem } from 'docken';
-import { waitForModemStream } from 'docken';
 import type { AuthConfig } from 'dockerode';
 import type { Config } from '../../../config';
 import { useDockerClient } from '../client';
@@ -19,7 +18,8 @@ export async function pushImage(context: {
 }) {
     const imageURL = await buildImageURL(context);
 
-    const docker = useDockerClient();
+    const { waitForModemStream } = await import('docken');
+    const docker = await useDockerClient();
     const image = docker.getImage(imageURL);
 
     let authConfig : AuthConfig | undefined;
