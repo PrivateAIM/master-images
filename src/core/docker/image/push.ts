@@ -47,15 +47,9 @@ export async function pushImages(context: {
     config: Config,
     options?: ModemStreamWaitOptions
 }) {
-    const promises: Promise<any>[] = [];
-
-    for (let i = 0; i < context.images.length; i++) {
-        promises.push(pushImage({
-            image: context.images[i],
-            config: context.config,
-            options: context.options,
-        }));
-    }
-
-    await Promise.all(promises);
+    await Promise.all(context.images.map((image) => pushImage({
+        image,
+        config: context.config,
+        options: context.options,
+    })));
 }

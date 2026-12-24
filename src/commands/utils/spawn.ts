@@ -26,14 +26,14 @@ export async function spawnCLIProcess(config: Config, command: string) {
         'tag',
     ];
 
-    for (let i = 0; i < keys.length; i++) {
-        if (config.has(keys[i])) {
+    keys.forEach((key) => {
+        if (config.has(key)) {
             args.push(...[
-                `--${keys[i]}`,
-                config.get(keys[i]) as string,
+                `--${key}`,
+                config.get(key) as string,
             ]);
         }
-    }
+    });
 
     return spawnSync('npx', args, {
         cwd: process.cwd(),
